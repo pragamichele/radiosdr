@@ -41,6 +41,20 @@ android {
 
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
     buildFeatures { compose = true; prefab = true }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                // libreria nativa finta compilata per il PC (app/src/test/native, vedi docs/screenshot.sh)
+                it.systemProperty("java.library.path", file("build/demo-native").absolutePath)
+                it.systemProperty("radiosdr.shots", file("build/screens").absolutePath)
+                it.maxHeapSize = "3g"
+                // Robolectric: immagine di Android scaricata da Gradle e usata offline
+                it.systemProperty("robolectric.offline", "true")
+                it.systemProperty("robolectric.dependency.dir", file("build/robolectric-deps").absolutePath)
+            }
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -67,4 +81,11 @@ dependencies {
     implementation("com.github.davidmoten:predict4java:1.3.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
+    // screenshot dell'interfaccia vera sul PC (Robolectric + grafica nativa), usati per video e manuale
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core-ktx:1.6.1")
+    testImplementation(bom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+

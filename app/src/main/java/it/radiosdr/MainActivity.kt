@@ -63,41 +63,9 @@ class MainActivity : ComponentActivity() {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
 
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme(
-                primary = Color(0xFF4FC3F7), secondary = Color(0xFFFFB300),
-                background = Color(0xFF101418), surface = Color(0xFF101418)
-            )) {
-                LaunchedEffect(vm.keepScreenOn) {
-                    if (vm.keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                    else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                }
-                Scaffold(
-                    containerColor = Color(0xFF101418),
-                    bottomBar = {
-                        NavigationBar(containerColor = Color(0xFF162029)) {
-                            NavigationBarItem(vm.screen == Screen.FM, { vm.screen = Screen.FM },
-                                { Icon(Icons.Filled.Radio, null) }, label = { Text("Radio FM") })
-                            NavigationBarItem(vm.screen == Screen.TRX, { vm.screen = Screen.TRX },
-                                { Icon(Icons.Filled.SettingsInputAntenna, null) }, label = { Text("Palmare") })
-                            NavigationBarItem(vm.screen == Screen.DECODER, { vm.screen = Screen.DECODER },
-                                { Icon(Icons.Filled.Satellite, null) }, label = { Text("Decoder") })
-                            NavigationBarItem(vm.screen == Screen.SPECTRUM, { vm.screen = Screen.SPECTRUM },
-                                { Icon(Icons.Filled.GraphicEq, null) }, label = { Text("Spettro") })
-                            NavigationBarItem(vm.screen == Screen.SETTINGS, { vm.screen = Screen.SETTINGS },
-                                { Icon(Icons.Filled.Settings, null) }, label = { Text("Impost.") })
-                        }
-                    }
-                ) { pad ->
-                    Box(Modifier.fillMaxSize().padding(pad)) {
-                        when (vm.screen) {
-                            Screen.FM -> FmScreen(vm)
-                            Screen.TRX -> it.radiosdr.ui.TrxScreen(vm)
-                            Screen.DECODER -> it.radiosdr.ui.DecoderScreen(vm)
-                            Screen.SPECTRUM -> SpectrumScreen(vm)
-                            Screen.SETTINGS -> SettingsScreen(vm)
-                        }
-                    }
-                }
+            RadioApp(vm) { on ->
+                if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             }
         }
         handleIntent(intent, startup = true)
@@ -122,5 +90,43 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         try { unregisterReceiver(detachReceiver) } catch (_: Exception) {}
         super.onDestroy()
+    }
+}
+
+/** Interfaccia principale (usata dall'activity e dai test che generano gli screenshot). */
+@androidx.compose.runtime.Composable
+fun RadioApp(vm: RadioViewModel, onKeepScreen: (Boolean) -> Unit = {}) {
+    MaterialTheme(colorScheme = darkColorScheme(
+        primary = Color(0xFF4FC3F7), secondary = Color(0xFFFFB300),
+        background = Color(0xFF101418), surface = Color(0xFF101418)
+    )) {
+        LaunchedEffect(vm.keepScreenOn) { onKeepScreen(vm.keepScreenOn) }
+        Scaffold(
+            containerColor = Color(0xFF101418),
+            bottomBar = {
+                NavigationBar(containerColor = Color(0xFF162029)) {
+                    NavigationBarItem(vm.screen == Screen.FM, { vm.screen = Screen.FM },
+                        { Icon(Icons.Filled.Radio, null) }, label = { Text("Radio FM") })
+                    NavigationBarItem(vm.screen == Screen.TRX, { vm.screen = Screen.TRX },
+                        { Icon(Icons.Filled.SettingsInputAntenna, null) }, label = { Text("Palmare") })
+                    NavigationBarItem(vm.screen == Screen.DECODER, { vm.screen = Screen.DECODER },
+                        { Icon(Icons.Filled.Satellite, null) }, label = { Text("Decoder") })
+                    NavigationBarItem(vm.screen == Screen.SPECTRUM, { vm.screen = Screen.SPECTRUM },
+                        { Icon(Icons.Filled.GraphicEq, null) }, label = { Text("Spettro") })
+                    NavigationBarItem(vm.screen == Screen.SETTINGS, { vm.screen = Screen.SETTINGS },
+                        { Icon(Icons.Filled.Settings, null) }, label = { Text("Impost.") })
+                }
+            }
+        ) { pad ->
+            Box(Modifier.fillMaxSize().padding(pad)) {
+                when (vm.screen) {
+                    Screen.FM -> FmScreen(vm)
+                    Screen.TRX -> it.radiosdr.ui.TrxScreen(vm)
+                    Screen.DECODER -> it.radiosdr.ui.DecoderScreen(vm)
+                    Screen.SPECTRUM -> SpectrumScreen(vm)
+                    Screen.SETTINGS -> SettingsScreen(vm)
+                }
+            }
+        }
     }
 }

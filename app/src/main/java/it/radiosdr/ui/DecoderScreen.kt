@@ -326,8 +326,11 @@ private fun SensorTab(vm: RadioViewModel) {
             Card(Modifier.fillMaxWidth().clickable { raw = s.raw }, colors = CardDefaults.cardColors(containerColor = Color(0xFF1E2A36))) {
                 Column(Modifier.padding(10.dp)) {
                     Row {
-                        Text((if (s.cat == SensorCat.TPMS) "🛞 " else if (s.cat == SensorCat.METEO) "🌡 " else "") + s.model,
-                            fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                        if (s.cat != SensorCat.ALTRO) {
+                            Badge(s.cat.title, true, if (s.cat == SensorCat.TPMS) Color(0xFFFFB300) else Color(0xFF4FC3F7))
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Text(s.model, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f))
                         Text("${ago(s.time)} · ×${s.count}", fontSize = 11.sp, color = Muted)
                     }
                     Text(listOfNotNull(s.id.takeIf { it.isNotEmpty() }?.let { "ID $it" }, s.channel.takeIf { it.isNotEmpty() }?.let { "canale $it" }).joinToString(" · "),
