@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Realtek RTL2832U / RTL2838 -->
+    <usb-device vendor-id="3034" product-id="10296" />
+    <usb-device vendor-id="3034" product-id="10290" />
+    <usb-device vendor-id="3034" product-id="10292" />
+    <!-- Terratec / Hama / Dexatek / Gtek / Lifeview: varianti RTL2832U -->
+    <usb-device vendor-id="3277" product-id="169" />
+    <usb-device vendor-id="3277" product-id="179" />
+    <usb-device vendor-id="3277" product-id="168" />
+    <usb-device vendor-id="7449" product-id="4353" />
+    <usb-device vendor-id="7449" product-id="4354" />
+    <usb-device vendor-id="7449" product-id="4355" />
+    <usb-device vendor-id="6235" product-id="1568" />
+    <usb-device vendor-id="6235" product-id="1569" />
+    <usb-device vendor-id="8013" product-id="54024" />
+    <usb-device vendor-id="4100" product-id="53297" />
+</resources>

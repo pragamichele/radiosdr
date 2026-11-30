@@ -1,0 +1,24 @@
+# build
+.gradle/
+build/
+app/build/
+app/.cxx/
+local.properties
+*.iml
+.idea/
+# chiave di firma: segreta, non va nel repository
+keystore/
+*.jks
+# file da distribuire (pubblicati come Release su GitHub)
+release/
+# build intermedi di rtl_433
+third_party/rtl_433/build-*/
+# binari dei test desktop
+tests/test_adsb
+tests/test_afsk
+tests/test_am
+tests/test_dw
+tests/test_nfm
+tests/test_spec
+tests/test_wav
+tests/test_wfm
