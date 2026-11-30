@@ -22,3 +22,6 @@ tests/test_nfm
 tests/test_spec
 tests/test_wav
 tests/test_wfm
+# cache Python
+__pycache__/
+*.pyc
